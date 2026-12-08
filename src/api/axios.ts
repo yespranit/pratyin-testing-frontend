@@ -1,11 +1,11 @@
+
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: 'http://localhost:8082/api',
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Attach JWT token to every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {
@@ -14,7 +14,6 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Handle 401 — redirect to login
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -28,3 +27,4 @@ api.interceptors.response.use(
 )
 
 export default api
+
